@@ -52,7 +52,6 @@ export class SearchBar extends LitElement {
         this.error = 'Producto no encontrado';
         return;
       }
-      console.log(data);
       this.dispatchEvent(
         new CustomEvent('search-results', {
           detail: { results: data, query: searchedValue },

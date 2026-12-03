@@ -25,15 +25,12 @@ async function DomContentLoaded() {
 }
 
 function openPopUp(data) {
-  console.log(`lets open the popup for ${data.name}
-      and description: ${data.description}`);
   let popUp = document.createElement('recipe-customizer');
   popUp.cocktail = data;
   document.body.appendChild(popUp);
 }
 
 function openPreCart(data) {
-  console.log(`lets open the popup for ${data.name}`);
   let preCart = document.createElement('pre-cart-popup');
   preCart.product = data;
   document.body.appendChild(preCart);

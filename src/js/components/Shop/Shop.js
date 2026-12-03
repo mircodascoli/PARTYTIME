@@ -34,7 +34,6 @@ export class Shop extends LitElement {
     try {
       let data = await getAPIData(`${API_URL}/api/read/botellas`, 'GET');
       this.bottles = data;
-      console.log(this.bottles, 'bottles mapped to model');
     } catch (error) {
       console.error('Error fetching bottles:', error);
     }

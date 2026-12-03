@@ -25,7 +25,6 @@ export class TotalCart extends LitElement {
   }
 
   _handleOrderCompleted(e) {
-    console.log('Ordine completato:', e.detail);
     this.status = 'success';
     this.statusMessage = e.detail.message || 'Order completed successfully';
   }
@@ -36,8 +35,6 @@ export class TotalCart extends LitElement {
     this.statusMessage = e.detail.message || 'Order failed. Please try again.';
   }
   render() {
-    console.log('TotalCart updated, total:', this.total);
-    console.log('mailer output:', this.status);
     return html`
       <h2 class="order-summary">Order Summary</h2>
       <div class="items-total">

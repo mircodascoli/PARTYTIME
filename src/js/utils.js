@@ -64,8 +64,6 @@ export async function getAPIData(apiURL, method = 'GET', data) {
     console.error('API request failed:', err);
   }
 
-  console.log(apiData, typeof apiData, 'data from getAPIData');
-
   return apiData;
 }
 
@@ -82,7 +80,6 @@ export function getInputValue(inputElement) {
 // ---------- CART EVENTS ----------
 
 export function launchpreCartPoPup(ing) {
-  console.log('buy ingredient function activated by the click', ing);
 
   window.dispatchEvent(
     new CustomEvent('ingredient-selected', {
@@ -105,7 +102,6 @@ export function ConfirmAddedToCart() {
 // ---------- AUTHENTICATION ----------
 
 export async function checkLoggedIn() {
-  console.log('CHECK LOGIN EXECUTED', location.pathname);
 
   const restrictedPages = [
     '/cart.html',
@@ -120,7 +116,6 @@ export async function checkLoggedIn() {
 
   const session = await getSessionWithFallback();
 
-  console.log('SESSION:', session);
 
   if (restrictedPages.includes(location.pathname) && !session) {
     location.href = './index.html';

@@ -140,7 +140,6 @@ app.delete(
 app.post(
   '/api/search',
   asyncHandler(async (req, res) => {
-    console.log('Search request body:', req.body);
 
     const name = req.body.name?.trim() || '';
 
@@ -300,15 +299,13 @@ app.use((err, req, res) => {
 const server = app.listen(port, async () => {
   try {
     await connectDB();
-    console.log(`listening on port ${port}`);
   } catch (err) {
     console.error(' Failed to connect to MongoDB, shutting down:', err);
     process.exit(1);
   }
 });
 
-async function shutdown(signal) {
-  console.log(`${signal} received, shutting down...`);
+async function shutdown() {
   server.close(async () => {
     await closeDB();
     process.exit(0);

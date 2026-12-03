@@ -36,7 +36,6 @@ export class Welcoming extends LitElement {
   }
 
   render() {
-    console.log('Welcoming updated, name:', this.name);
     return html`
         <div class="welcome-container">
           <div class="hello-container">

@@ -60,9 +60,6 @@ export class SavedRecipesList extends LitElement {
     if (!this._idSession || this._isLoading) return;
 
     this._isLoading = true;
-
-    console.log('Loading saved recipes for user:', this._idSession);
-
     const payload = JSON.stringify({
       id: this._idSession,
     });
@@ -84,9 +81,7 @@ export class SavedRecipesList extends LitElement {
     }
   }
 
-  async buySetClick(ingredientes) {
-    console.log('buy set function activated by the click', ingredientes);
-  }
+
 
   async deleteRecipe(recipeId) {
     if (!this._idSession) return;
@@ -95,8 +90,6 @@ export class SavedRecipesList extends LitElement {
       userId: this._idSession,
       recipeId,
     });
-
-    console.log('delete recipe payload', payload);
 
     try {
       await getAPIData(`${API_URL}/api/delete/recipe`, 'DELETE', payload);

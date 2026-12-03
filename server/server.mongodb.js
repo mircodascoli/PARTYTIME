@@ -13,12 +13,10 @@ let PartytimeDB;
 export async function connectDB() {
   await client.connect();
   PartytimeDB = client.db('Partytime');
-  console.log(' Connected to MongoDB (Partytime)');
 }
 
 export async function closeDB() {
   await client.close();
-  console.log('MongoDB connection closed');
 }
 
 export const db = {

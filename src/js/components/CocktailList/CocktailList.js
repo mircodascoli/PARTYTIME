@@ -30,7 +30,6 @@ export class CocktailList extends LitElement {
 
       this.cocktails = data;
 
-      console.log(this.cocktails, 'cocktails mapped to model');
     } catch (error) {
       console.error('Error fetching cocktails:', error);
     }
