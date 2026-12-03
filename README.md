@@ -55,23 +55,23 @@ Create your `.env` file from the example:
 ```bash
 # macOS / Linux (not tested)
 cp env.example .env
- 
+
 # Windows (PowerShell)
 Copy-Item env.example .env
 ```
 
 Then fill in the values:
 
-| Variable                | Description                                                  | Example                          |
-| ----------------------- | ------------------------------------------------------------ | -------------------------------- |
-| `PORT`                  | Port the server listens on (default `1337`)                  | `1337`                           |
-| `MONGO_URI`             | MongoDB connection string                                    | `mongodb+srv://user:pass@.../`   |
-| `SUPABASE_URL`          | Supabase project URL                                         | `https://xxxx.supabase.co`       |
-| `SUPABASE_ANON_KEY`     | Supabase publishable (anon) key                              | `sb_publishable_...`             |
-| `GMAIL_USER`            | Gmail address used to send order emails                      | `you@gmail.com`                  |
-| `GMAIL_APP_PASSWORD`    | Gmail app password (not your account password)               | `abcd efgh ijkl mnop`            |
-| `MY_NOTIFICATION_EMAIL` | Address that receives a copy of each order                   | `you@example.com`                |
-| `APP_ENV`               | `local` for development, `production` when deployed          | `local`                          |
+| Variable                | Description                                         | Example                        |
+| ----------------------- | --------------------------------------------------- | ------------------------------ |
+| `PORT`                  | Port the server listens on (default `1337`)         | `1337`                         |
+| `MONGO_URI`             | MongoDB connection string                           | `mongodb+srv://user:pass@.../` |
+| `SUPABASE_URL`          | Supabase project URL                                | `https://xxxx.supabase.co`     |
+| `SUPABASE_ANON_KEY`     | Supabase publishable (anon) key                     | `sb_publishable_...`           |
+| `GMAIL_USER`            | Gmail address used to send order emails             | `you@gmail.com`                |
+| `GMAIL_APP_PASSWORD`    | Gmail app password (not your account password)      | `abcd efgh ijkl mnop`          |
+| `MY_NOTIFICATION_EMAIL` | Address that receives a copy of each order          | `you@example.com`              |
+| `APP_ENV`               | `local` for development, `production` when deployed | `local`                        |
 
 > Never commit your `.env` file. It is already listed in `.gitignore`.
 
@@ -80,17 +80,17 @@ Then fill in the values:
 1. Create a project on [supabase.com](https://supabase.com) and enable **Email** authentication.
 2. Copy the project URL and the publishable key into your `.env` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
 3. Use the **same** URL and key in the browser client, `src/config/supabaseClient.js`. The server validates the tokens issued to the frontend, so both must point to the same project.
-The publishable key is designed to be public. Data protection relies on Supabase Row Level Security and on the checks made by the server.
+   The publishable key is designed to be public. Data protection relies on Supabase Row Level Security and on the checks made by the server.
 
 ### 4. Set up the database
 
 The server connects to the `Partytime` database and uses three collections:
 
-| Collection  | Content                                  |
-| ----------- | ---------------------------------------- |
-| `Botellas`  | Bottles sold in the shop                 |
-| `Cocktails` | Cocktail recipes                         |
-| `users`     | Created automatically on first login     |
+| Collection  | Content                              |
+| ----------- | ------------------------------------ |
+| `Botellas`  | Bottles sold in the shop             |
+| `Cocktails` | Cocktail recipes                     |
+| `users`     | Created automatically on first login |
 
 `Botellas` and `Cocktails` must be populated for the shop and the recipes pages to show content. A seed script with sample data is planned (`scripts/seed.js`).
 
@@ -109,7 +109,7 @@ Open **http://localhost:1337**. The server restarts automatically when you chang
 ### Available scripts
 
 | Script                 | What it does                                 |
-| ---------------------- | ------------------------------------------   |
+| ---------------------- | -------------------------------------------- |
 | `npm run dev`          | Start the server with `.env` and auto-reload |
 | `npm start`            | Start the server (production)                |
 | `npm run seed`         | Load the sample bottles and cocktails        |

@@ -12,7 +12,7 @@ export default defineConfig([
     'coverage/',
     'docs/',
     '**/*.min.js',
-    'supabaseClient.js'
+    'supabaseClient.js',
   ]),
   js.configs.recommended,
   importPlugin.flatConfigs.recommended,
@@ -30,10 +30,7 @@ export default defineConfig([
         { argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
       ],
       'import/extensions': ['error', 'ignorePackages'],
-      'import/no-extraneous-dependencies': [
-        'error',
-        { devDependencies: true },
-      ],
+      'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
       'import/no-unresolved': [
         'error',
         { ignore: ['^https?://', '\\.css$', '^eslint/config$'] },

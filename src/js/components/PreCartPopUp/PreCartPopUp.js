@@ -4,7 +4,13 @@ import {
 } from 'https://cdn.jsdelivr.net/gh/lit/dist@3/all/lit-all.min.js';
 import PreCartPopUpCSS from '../PreCartPopUp/PreCartPopUpCSS.css' with { type: 'css' };
 import ResetCSS from '../../../css/reset.css' with { type: 'css' };
-import { getAPIData, API_URL, getSSID, ConfirmAddedToCart, formatPrice } from '../../utils.js';
+import {
+  getAPIData,
+  API_URL,
+  getSSID,
+  ConfirmAddedToCart,
+  formatPrice,
+} from '../../utils.js';
 
 export class PreCartPopUp extends LitElement {
   static styles = [ResetCSS, PreCartPopUpCSS];
@@ -28,15 +34,12 @@ export class PreCartPopUp extends LitElement {
 
   async getProduct() {
     try {
-      console.log(this.product, 'sendin this to endpoint');
       let data = await getAPIData(
         `${API_URL}/api/product/preview/${this.product}`,
         'GET'
       );
 
       this.dbitem = data;
-
-      console.log(this.dbitem, 'item found in db for preview');
     } catch (error) {
       console.error('Error fetching product:', error);
     }
@@ -143,8 +146,6 @@ export class PreCartPopUp extends LitElement {
       },
       user: this.user,
     };
-
-    console.log(body, 'body');
     const PAYLOAD = JSON.stringify(body);
     const apiData = await getAPIData(
       `${API_URL}/api/push/to/cart`,

@@ -1,6 +1,5 @@
-
 import { MongoClient } from 'mongodb';
-import { EJSON } from 'bson'; 
+import { EJSON } from 'bson';
 import { readFile } from 'node:fs/promises';
 import 'dotenv/config';
 
@@ -29,13 +28,7 @@ async function seedDatabase() {
       if (documents.length > 0) {
         await db.collection(collectionName).insertMany(documents);
       }
-
-      console.log(
-        `${collectionName}: ${documents.length} documents imported`
-      );
     }
-
-    console.log('Partytime database successfully seeded!');
   } catch (error) {
     console.error('Seed error:', error);
     process.exitCode = 1;
