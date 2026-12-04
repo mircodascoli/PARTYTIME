@@ -240,6 +240,7 @@ app.post(
 );
 
 // ---------- ORDER ----------
+
 app.post(
   '/api/order',
   asyncHandler(async (req, res) => {
@@ -275,16 +276,17 @@ app.post(
 
 app.use(express.static('src'));
 
-// ---------- ERROR HANDLING (sempre in fondo) ----------
+// ---------- ERROR HANDLING (always last) ----------
 
 app.use('/api', (req, res) => {
   res.status(404).json({ success: false, error: 'Route not found' });
 });
 
-app.use((err, req, res) => {
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
   const status = err.statusCode || 500;
 
-  console.error(` ${status} ${req.method} ${req.originalUrl}:`, err.message);
+  console.error(`${status} ${req.method} ${req.originalUrl}:`, err.message);
   if (status === 500) console.error(err.stack);
 
   const message =
@@ -295,20 +297,36 @@ app.use((err, req, res) => {
 
 // ---------- STARTUP / SHUTDOWN ----------
 
-const server = app.listen(port, async () => {
+let server;
+let isShuttingDown = false;
+
+async function start() {
   try {
     await connectDB();
+
+    server = app.listen(port, () => {
+    });
   } catch (err) {
-    console.error(' Failed to connect to MongoDB, shutting down:', err);
+    console.error('Failed to start server (MongoDB connection failed):', err);
     process.exit(1);
   }
-});
-
-async function shutdown() {
-  server.close(async () => {
+}
+// eslint-disable-next-line no-unused-vars
+async function shutdown(signal) {
+  if (isShuttingDown) return;
+  isShuttingDown = true;
+  try {
+    if (server) {
+      await new Promise((resolve, reject) => {
+        server.close((err) => (err ? reject(err) : resolve()));
+      });
+    }
     await closeDB();
     process.exit(0);
-  });
+  } catch (err) {
+    console.error('Error during shutdown:', err);
+    process.exit(1);
+  }
 }
 
 process.on('SIGTERM', () => shutdown('SIGTERM'));
@@ -317,3 +335,5 @@ process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('unhandledRejection', (reason) => {
   console.error('Unhandled Rejection:', reason);
 });
+
+start();
