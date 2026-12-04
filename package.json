@@ -85,7 +85,6 @@
     "jspdf": "^4.2.1",
     "lit": "^3.3.0",
     "mongodb": "^6.16.0",
-    "nodemailer": "^9.0.3",
-    "serverless-http": "^3.2.0"
+    "nodemailer": "^9.0.3"
   }
 }
