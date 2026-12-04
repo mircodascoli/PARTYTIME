@@ -9,19 +9,13 @@ export class KeepShopping extends LitElement {
   static styles = [ResetCSS, KeepShoppingCSS];
 
   async keepShoppingButtonClicked() {
-
     const body = {
       userId: getSSID(),
     };
     const PAYLOAD = JSON.stringify(body);
 
     try {
-      await getAPIData(
-        `${API_URL}/api/clear/cart`,
-        'DELETE',
-        PAYLOAD
-      );
-  
+      await getAPIData(`${API_URL}/api/clear/cart`, 'DELETE', PAYLOAD);
     } catch (err) {
       console.error('Error clearing cart:', err);
     } finally {

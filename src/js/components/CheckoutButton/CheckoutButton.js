@@ -110,18 +110,13 @@ export class CheckoutButton extends LitElement {
   }
 
   async _afterSuccess() {
-
     const body = {
       userId: getSSID(),
     };
     const PAYLOAD = JSON.stringify(body);
 
     try {
-     await getAPIData(
-        `${API_URL}/api/clear/cart`,
-        'DELETE',
-        PAYLOAD
-      );
+      await getAPIData(`${API_URL}/api/clear/cart`, 'DELETE', PAYLOAD);
     } catch (err) {
       console.error('Error clearing cart:', err);
     } finally {

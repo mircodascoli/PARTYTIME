@@ -26,11 +26,11 @@ export const db = {
     update: updateUsers,
     search: searchUsers,
     addToRecipes: addToRecipes,
-    DeleteFromCart: DeleteFromCart,
+    deleteFromCart: deleteFromCart,
     clearCart: clearCart,
     deleteRecipe: deleteRecipe,
     deleteItem: deleteItem,
-    addToCart: AddProductToCart,
+    addToCart: addProductToCart,
     updateCart: UpdateProductInCart,
   },
   botellas: {
@@ -120,7 +120,7 @@ async function updateUsers(id, updates) {
   );
 }
 
-async function AddProductToCart(idProductQuantity, idUser) {
+async function addProductToCart(idProductQuantity, idUser) {
   const users = PartytimeDB.collection('users');
 
   // update quantity if product already exists in cart
@@ -158,7 +158,7 @@ async function UpdateProductInCart(productAndQuantity, idUser) {
   );
 }
 
-async function DeleteFromCart(idBotella, idUser) {
+async function deleteFromCart(idBotella, idUser) {
   const users = PartytimeDB.collection('users');
   return await users.updateOne(
     { _id: new ObjectId(idUser) },

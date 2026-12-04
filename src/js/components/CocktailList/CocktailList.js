@@ -29,7 +29,6 @@ export class CocktailList extends LitElement {
       let data = await getAPIData(`${API_URL}/api/read/cocktails`, 'GET');
 
       this.cocktails = data;
-
     } catch (error) {
       console.error('Error fetching cocktails:', error);
     }

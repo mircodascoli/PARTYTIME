@@ -80,7 +80,6 @@ export function getInputValue(inputElement) {
 // ---------- CART EVENTS ----------
 
 export function launchpreCartPoPup(ing) {
-
   window.dispatchEvent(
     new CustomEvent('ingredient-selected', {
       detail: ing,
@@ -102,7 +101,6 @@ export function ConfirmAddedToCart() {
 // ---------- AUTHENTICATION ----------
 
 export async function checkLoggedIn() {
-
   const restrictedPages = [
     '/cart.html',
     '/shop.html',
@@ -115,7 +113,6 @@ export async function checkLoggedIn() {
   const accessPages = ['/', '/index.html', '/sign.html', '/login.html'];
 
   const session = await getSessionWithFallback();
-
 
   if (restrictedPages.includes(location.pathname) && !session) {
     location.href = './index.html';

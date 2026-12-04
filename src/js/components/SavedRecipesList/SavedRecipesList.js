@@ -81,8 +81,6 @@ export class SavedRecipesList extends LitElement {
     }
   }
 
-
-
   async deleteRecipe(recipeId) {
     if (!this._idSession) return;
 
