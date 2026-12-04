@@ -100,7 +100,7 @@ app.delete(
     if (!idBotella || !idUser) {
       throw new AppError('idBotella and idUser are required', 400);
     }
-    res.json(await db.users.DeleteFromCart(idBotella, idUser));
+    res.json(await db.users.deleteFromCart(idBotella, idUser));
   })
 );
 
@@ -140,7 +140,6 @@ app.delete(
 app.post(
   '/api/search',
   asyncHandler(async (req, res) => {
-
     const name = req.body.name?.trim() || '';
 
     const filter = name
