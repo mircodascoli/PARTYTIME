@@ -105,7 +105,6 @@ export async function checkLoggedIn() {
     '/cart.html',
     '/shop.html',
     '/chooserecipe.html',
-    '/calculator.html',
     '/user.html',
     '/userinvoice.html',
   ];
