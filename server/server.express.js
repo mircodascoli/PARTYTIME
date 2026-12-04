@@ -94,17 +94,6 @@ app.put(
 // ---------- DELETE ----------
 
 app.delete(
-  '/api/delete/from/cart',
-  asyncHandler(async (req, res) => {
-    const { idBotella, idUser } = req.body;
-    if (!idBotella || !idUser) {
-      throw new AppError('idBotella and idUser are required', 400);
-    }
-    res.json(await db.users.deleteFromCart(idBotella, idUser));
-  })
-);
-
-app.delete(
   '/api/clear/cart',
   asyncHandler(async (req, res) => {
     const { userId } = req.body;

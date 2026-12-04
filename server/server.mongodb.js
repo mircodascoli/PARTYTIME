@@ -26,7 +26,6 @@ export const db = {
     update: updateUsers,
     search: searchUsers,
     addToRecipes: addToRecipes,
-    deleteFromCart: deleteFromCart,
     clearCart: clearCart,
     deleteRecipe: deleteRecipe,
     deleteItem: deleteItem,
@@ -123,7 +122,6 @@ async function updateUsers(id, updates) {
 async function addProductToCart(idProductQuantity, idUser) {
   const users = PartytimeDB.collection('users');
 
-  // update quantity if product already exists in cart
   const result = await users.updateOne(
     {
       _id: new ObjectId(idUser),
@@ -136,7 +134,6 @@ async function addProductToCart(idProductQuantity, idUser) {
     }
   );
 
-  // If product not in cart yet, push it
   if (result.matchedCount === 0) {
     return await users.updateOne(
       { _id: new ObjectId(idUser) },
@@ -155,14 +152,6 @@ async function UpdateProductInCart(productAndQuantity, idUser) {
       'cart._id': productAndQuantity._id,
     },
     { $set: { 'cart.$.quantity': productAndQuantity.quantity } }
-  );
-}
-
-async function deleteFromCart(idBotella, idUser) {
-  const users = PartytimeDB.collection('users');
-  return await users.updateOne(
-    { _id: new ObjectId(idUser) },
-    { $pull: { cart: idBotella } }
   );
 }
 
